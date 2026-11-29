@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types'
 import { User } from './User.jsx'
 import { Link } from 'react-router-dom'
+import slug from 'slug'
 
 export function Recipe({
   title,
@@ -23,7 +24,7 @@ export function Recipe({
         {fullRecipe ? (
           <h3 className='text-xl font-semibold text-[#35483D] mb-3'>{title}</h3>
         ) : (
-          <Link to={`/recipes/${_id}`}>
+          <Link to={`/recipes/${_id}/${slug(title)}`}>
             <h3 className='text-xl font-semibold text-[#35483D] mb-3 hover:underline'>
               {title}
             </h3>

@@ -6,6 +6,7 @@ import { Header } from '../components/Header.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { getRecipes } from '../api/recipes.js'
 import { useState } from 'react'
+import { Helmet } from 'react-helmet-async'
 
 export function RecipeApp() {
   const [author, setAuthor] = useState('')
@@ -21,6 +22,13 @@ export function RecipeApp() {
 
   return (
     <div className='min-h-screen bg-[#FAF8F3]'>
+      <Helmet>
+        <title>RecipeShare</title>
+        <meta
+          name='description'
+          content='A place to share your favorite recipes.'
+        />
+      </Helmet>
       <Header />
       <main className='max-w-6xl mx-auto px-4 pt-6 space-y-6'>
         <CreateRecipe />
