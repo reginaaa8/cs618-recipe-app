@@ -1,5 +1,6 @@
 import { Recipe } from '../db/models/recipe.js'
 import { User } from '../db/models/user.js'
+import { getTotalLikes } from './likes.js'
 
 export async function createRecipe(userId, { title, ingredients, imageUrl }) {
   const recipe = new Recipe({ title, author: userId, ingredients, imageUrl })
@@ -10,6 +11,24 @@ async function listRecipes(
   query = {},
   { sortBy = 'createdAt', sortOrder = 'descending' } = {},
 ) {
+  if (sortBy === 'likes') {
+    const recipes = await Recipe.find(query)
+
+    const recipesWithLikes = await Promise.all(
+      recipes.map(async (recipe) => {
+        const { likes } = await getTotalLikes(recipe._id)
+
+        return {
+          ...recipe.toObject(),
+          likes,
+        }
+      }),
+    )
+
+    return recipesWithLikes.sort((a, b) =>
+      sortOrder === 'ascending' ? a.likes - b.likes : b.likes - a.likes,
+    )
+  }
   return await Recipe.find(query).sort({ [sortBy]: sortOrder })
 }
 

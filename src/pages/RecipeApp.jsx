@@ -39,7 +39,7 @@ export function RecipeApp() {
             onChange={(value) => setAuthor(value)}
           />
           <RecipeSorting
-            fields={['createdAt', 'updatedAt']}
+            fields={['createdAt', 'updatedAt', 'likes']}
             value={sortBy}
             onChange={(value) => setSortBy(value)}
             orderValue={sortOrder}

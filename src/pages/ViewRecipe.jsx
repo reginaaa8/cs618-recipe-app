@@ -62,7 +62,9 @@ export function ViewRecipe({ recipeId }) {
         </div>
         <br />
         {recipe ? (
-          <Recipe {...recipe} fullRecipe />
+          <>
+            <Recipe {...recipe} fullRecipe />
+          </>
         ) : (
           <p className='text-center text-gray-500 py-6'>
             Recipe with id {recipeId} not found.

@@ -2,6 +2,7 @@ import PropTypes from 'prop-types'
 import { User } from './User.jsx'
 import { Link } from 'react-router-dom'
 import slug from 'slug'
+import { LikeButton } from './RecipeLikes.jsx'
 
 export function Recipe({
   title,
@@ -47,6 +48,9 @@ export function Recipe({
             by <User id={author} />
           </em>
         )}
+      </div>
+      <div className='mt-4'>
+        <LikeButton recipeId={_id} />
       </div>
     </article>
   )
