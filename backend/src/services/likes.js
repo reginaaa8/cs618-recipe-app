@@ -17,3 +17,30 @@ export async function trackLike({
   })
   return await like.save()
 }
+
+export async function getTotalLikes(recipeId) {
+  const likes = await Like.countDocuments({
+    recipe: recipeId,
+    action: 'like',
+  })
+
+  const unlikes = await Like.countDocuments({
+    recipe: recipeId,
+    action: 'unlike',
+  })
+
+  return {
+    likes: likes - unlikes,
+  }
+}
+
+export async function getLikeStatus(recipeId, userId) {
+  const like = await Like.findOne({
+    recipe: recipeId,
+    user: userId,
+  }).sort({ date: -1, _id: -1 })
+
+  return {
+    liked: like?.action === 'like',
+  }
+}
